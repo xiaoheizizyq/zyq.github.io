@@ -1,0 +1,743 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>POP MART 泡泡玛特品牌介绍</title>
+  <meta name="description" content="一个关于 POP MART 泡泡玛特的单页面品牌介绍，涵盖品牌定位、IP 生态、产品体验与全球化发展。">
+  <style>
+    :root {
+      --red: #e60012;
+      --ink: #121212;
+      --muted: #686868;
+      --line: #dedede;
+      --paper: #fffdf8;
+      --blue: #2e7df6;
+      --mint: #16b88e;
+      --yellow: #ffc72c;
+      --pink: #ff7ba7;
+      --shadow: 0 18px 48px rgba(16, 20, 32, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", Arial, sans-serif;
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 18px clamp(20px, 5vw, 72px);
+      background: rgba(255, 253, 248, 0.88);
+      border-bottom: 1px solid rgba(18, 18, 18, 0.08);
+      backdrop-filter: blur(18px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 900;
+      letter-spacing: 0;
+      white-space: nowrap;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 34px;
+      height: 34px;
+      place-items: center;
+      color: #fff;
+      background: var(--red);
+      border-radius: 7px;
+      font-size: 17px;
+      line-height: 1;
+      box-shadow: 4px 4px 0 var(--yellow);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: clamp(12px, 2vw, 28px);
+      color: #292929;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .nav a {
+      border-bottom: 2px solid transparent;
+      padding: 4px 0;
+    }
+
+    .nav a:hover {
+      border-color: var(--red);
+    }
+
+    .hero {
+      position: relative;
+      min-height: 88svh;
+      display: grid;
+      align-items: center;
+      overflow: hidden;
+      padding: 112px clamp(20px, 5vw, 72px) 60px;
+      background: #f7f3ed;
+      isolation: isolate;
+    }
+
+    .hero::before {
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      content: "";
+      background-image: url("assets/hero-toys.png");
+      background-size: cover;
+      background-position: center right;
+    }
+
+    .hero::after {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      content: "";
+      background:
+        linear-gradient(90deg, rgba(255, 253, 248, 0.97) 0%, rgba(255, 253, 248, 0.78) 38%, rgba(255, 253, 248, 0.18) 68%, rgba(255, 253, 248, 0.02) 100%),
+        linear-gradient(0deg, rgba(255, 253, 248, 0.9) 0%, rgba(255, 253, 248, 0.04) 34%);
+    }
+
+    .hero-content {
+      width: min(760px, 100%);
+      padding-top: 10px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 22px;
+      color: var(--red);
+      font-size: 14px;
+      font-weight: 900;
+      letter-spacing: 0;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      width: 42px;
+      height: 4px;
+      content: "";
+      background: var(--red);
+      border-radius: 99px;
+    }
+
+    h1 {
+      max-width: 720px;
+      margin: 0;
+      font-size: clamp(44px, 8vw, 102px);
+      line-height: 0.95;
+      letter-spacing: 0;
+    }
+
+    .hero-lede {
+      max-width: 620px;
+      margin: 24px 0 0;
+      color: #333;
+      font-size: clamp(17px, 2.2vw, 22px);
+      font-weight: 600;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 34px;
+    }
+
+    .button {
+      display: inline-flex;
+      min-height: 48px;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 18px;
+      border: 2px solid var(--ink);
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 900;
+      box-shadow: 5px 5px 0 var(--ink);
+      transition: transform 180ms ease, box-shadow 180ms ease;
+    }
+
+    .button:hover {
+      transform: translate(2px, 2px);
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+
+    .button.primary {
+      color: #fff;
+      background: var(--red);
+    }
+
+    .button.secondary {
+      background: #fff;
+    }
+
+    .section {
+      padding: clamp(56px, 9vw, 108px) clamp(20px, 5vw, 72px);
+    }
+
+    .section.white {
+      background: #fff;
+    }
+
+    .section-header {
+      display: grid;
+      grid-template-columns: minmax(0, 0.8fr) minmax(280px, 1.2fr);
+      gap: 30px;
+      align-items: end;
+      max-width: 1160px;
+      margin: 0 auto 34px;
+    }
+
+    .section-kicker {
+      margin: 0 0 8px;
+      color: var(--red);
+      font-size: 13px;
+      font-weight: 900;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: clamp(30px, 4vw, 54px);
+      line-height: 1.08;
+      letter-spacing: 0;
+    }
+
+    .section-header p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      max-width: 1160px;
+      margin: 0 auto;
+    }
+
+    .stat {
+      min-height: 172px;
+      padding: 22px;
+      border: 2px solid var(--ink);
+      border-radius: 8px;
+      background: #fff;
+      box-shadow: 7px 7px 0 rgba(18, 18, 18, 0.95);
+    }
+
+    .stat:nth-child(2) {
+      background: #fff3c9;
+    }
+
+    .stat:nth-child(3) {
+      background: #dff8f0;
+    }
+
+    .stat:nth-child(4) {
+      background: #e8f0ff;
+    }
+
+    .stat strong {
+      display: block;
+      margin-bottom: 12px;
+      color: var(--red);
+      font-size: clamp(34px, 4vw, 52px);
+      line-height: 0.95;
+    }
+
+    .stat span {
+      color: #333;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .story-layout {
+      display: grid;
+      grid-template-columns: minmax(260px, 0.85fr) minmax(320px, 1.15fr);
+      gap: 26px;
+      max-width: 1160px;
+      margin: 0 auto;
+      align-items: stretch;
+    }
+
+    .story-panel {
+      padding: clamp(24px, 4vw, 42px);
+      border: 2px solid var(--ink);
+      border-radius: 8px;
+      background: #fff;
+      box-shadow: var(--shadow);
+    }
+
+    .story-panel h3 {
+      margin: 0 0 12px;
+      font-size: 28px;
+      line-height: 1.15;
+    }
+
+    .story-panel p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 12px;
+    }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 76px 1fr;
+      gap: 16px;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+    }
+
+    .timeline-item b {
+      color: var(--red);
+      font-size: 20px;
+      line-height: 1.2;
+    }
+
+    .timeline-item p {
+      margin: 0;
+      color: #3b3b3b;
+      font-weight: 650;
+    }
+
+    .ip-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      max-width: 1160px;
+      margin: 0 auto;
+    }
+
+    .ip-card {
+      position: relative;
+      min-height: 240px;
+      overflow: hidden;
+      padding: 24px;
+      border: 2px solid var(--ink);
+      border-radius: 8px;
+      background: #fff;
+    }
+
+    .ip-card::after {
+      position: absolute;
+      right: 20px;
+      bottom: 18px;
+      width: 64px;
+      height: 64px;
+      content: "";
+      border: 3px solid rgba(18, 18, 18, 0.9);
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: -16px -18px 0 rgba(255, 255, 255, 0.85), -31px 10px 0 rgba(18, 18, 18, 0.08);
+    }
+
+    .ip-card h3 {
+      margin: 0 0 12px;
+      font-size: 24px;
+      line-height: 1.2;
+    }
+
+    .ip-card p {
+      max-width: 310px;
+      margin: 0;
+      color: #555;
+      font-size: 15px;
+    }
+
+    .ip-card:nth-child(1) {
+      --accent: var(--yellow);
+    }
+
+    .ip-card:nth-child(2) {
+      --accent: var(--pink);
+    }
+
+    .ip-card:nth-child(3) {
+      --accent: var(--mint);
+    }
+
+    .ip-card:nth-child(4) {
+      --accent: var(--blue);
+    }
+
+    .ip-card:nth-child(5) {
+      --accent: #f26b3a;
+    }
+
+    .ip-card:nth-child(6) {
+      --accent: #b781ff;
+    }
+
+    .experience {
+      max-width: 1160px;
+      margin: 0 auto;
+      border: 2px solid var(--ink);
+      border-radius: 8px;
+      background: #fff;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .experience-row {
+      display: grid;
+      grid-template-columns: 0.45fr 1fr;
+      min-height: 108px;
+      border-top: 1px solid var(--line);
+    }
+
+    .experience-row:first-child {
+      border-top: 0;
+    }
+
+    .experience-row h3,
+    .experience-row p {
+      margin: 0;
+      padding: 24px;
+    }
+
+    .experience-row h3 {
+      display: flex;
+      align-items: center;
+      color: #fff;
+      background: var(--ink);
+      font-size: 22px;
+    }
+
+    .experience-row:nth-child(2) h3 {
+      background: var(--red);
+    }
+
+    .experience-row:nth-child(3) h3 {
+      color: var(--ink);
+      background: var(--yellow);
+    }
+
+    .experience-row:nth-child(4) h3 {
+      background: var(--blue);
+    }
+
+    .experience-row p {
+      display: flex;
+      align-items: center;
+      color: #4a4a4a;
+      font-size: 16px;
+    }
+
+    .closing {
+      display: grid;
+      min-height: 380px;
+      place-items: center;
+      padding: clamp(56px, 9vw, 110px) clamp(20px, 5vw, 72px);
+      color: #fff;
+      background: var(--ink);
+      text-align: center;
+    }
+
+    .closing-inner {
+      width: min(900px, 100%);
+    }
+
+    .closing h2 {
+      margin: 0 auto 20px;
+      color: #fff;
+      font-size: clamp(36px, 6vw, 78px);
+    }
+
+    .closing p {
+      margin: 0 auto;
+      color: rgba(255, 255, 255, 0.78);
+      font-size: 18px;
+    }
+
+    .sources {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 18px;
+      align-items: center;
+      justify-content: center;
+      margin-top: 28px;
+      color: rgba(255, 255, 255, 0.72);
+      font-size: 13px;
+    }
+
+    .sources a {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.45);
+    }
+
+    @media (max-width: 900px) {
+      .topbar {
+        position: absolute;
+      }
+
+      .nav {
+        display: none;
+      }
+
+      .hero {
+        min-height: 86svh;
+        align-items: end;
+      }
+
+      .hero::before {
+        opacity: 0.62;
+        background-position: 62% center;
+      }
+
+      .hero::after {
+        background:
+          linear-gradient(0deg, rgba(255, 253, 248, 0.98) 0%, rgba(255, 253, 248, 0.92) 48%, rgba(255, 253, 248, 0.28) 100%);
+      }
+
+      .section-header,
+      .story-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .stats-grid,
+      .ip-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .experience-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 620px) {
+      .hero {
+        padding-top: 96px;
+      }
+
+      .brand span:last-child {
+        display: none;
+      }
+
+      .hero-actions {
+        flex-direction: column;
+      }
+
+      .button {
+        width: 100%;
+      }
+
+      .stats-grid,
+      .ip-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .timeline-item {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+
+      .stat {
+        min-height: 150px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="返回顶部">
+      <span class="brand-mark">P</span>
+      <span>POP MART 泡泡玛特</span>
+    </a>
+    <nav class="nav" aria-label="页面导航">
+      <a href="#about">品牌</a>
+      <a href="#ip">IP 生态</a>
+      <a href="#experience">体验</a>
+      <a href="#global">全球化</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-label="泡泡玛特品牌首屏">
+      <div class="hero-content">
+        <div class="eyebrow">Designer Toy Culture</div>
+        <h1>POP MART<br>泡泡玛特</h1>
+        <p class="hero-lede">从盲盒零售到全球 IP 运营平台，泡泡玛特把艺术家角色、潮流消费和线下体验连接在一起，让“收藏”变成一种日常情绪表达。</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#about">了解品牌</a>
+          <a class="button secondary" href="#ip">查看核心 IP</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section white" id="about">
+      <div class="section-header">
+        <div>
+          <p class="section-kicker">01 / Brand</p>
+          <h2>一家以 IP 为核心的潮流文化公司</h2>
+        </div>
+        <p>泡泡玛特总部位于北京，业务覆盖零售店、商品研发、IP 授权、线上应用以及大型潮玩展会。它最被大众熟悉的入口是盲盒，但真正的增长引擎是角色 IP 的孵化、运营和商品化。</p>
+      </div>
+      <div class="stats-grid" aria-label="关键数据">
+        <article class="stat">
+          <strong>2010</strong>
+          <span>品牌创立，逐步从潮流零售走向原创 IP 平台。</span>
+        </article>
+        <article class="stat">
+          <strong>4000+</strong>
+          <span>官网披露员工规模，支撑研发、零售、授权与展会业务。</span>
+        </article>
+        <article class="stat">
+          <strong>371.2亿</strong>
+          <span>2025 年营收约人民币 37,120.1 百万元。</span>
+        </article>
+        <article class="stat">
+          <strong>184.7%</strong>
+          <span>2025 年营收同比增长，来自全球化与 IP 产品表现。</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="global">
+      <div class="story-layout">
+        <article class="story-panel">
+          <p class="section-kicker">02 / Growth</p>
+          <h3>从“买一个惊喜”到“经营一个世界”</h3>
+          <p>泡泡玛特的商业模式不是单纯卖玩具，而是围绕角色建立长期关系：设计语言、系列故事、限量发售、城市展览、主题零售和社群传播共同放大 IP 的生命力。</p>
+        </article>
+        <div class="timeline" aria-label="发展脉络">
+          <article class="timeline-item">
+            <b>探索</b>
+            <p>以潮流零售和盲盒体验降低收藏门槛，让艺术玩具从小众爱好进入大众消费。</p>
+          </article>
+          <article class="timeline-item">
+            <b>孵化</b>
+            <p>与全球艺术家、设计师合作，围绕角色形象建立可持续的 IP 运营系统。</p>
+          </article>
+          <article class="timeline-item">
+            <b>扩展</b>
+            <p>通过门店、机器人商店、App、官网、电商平台和线下展会触达不同地区消费者。</p>
+          </article>
+          <article class="timeline-item">
+            <b>全球</b>
+            <p>2025 年业绩公告显示，美洲、欧洲及其他地区收入快速增长，品牌影响力继续外溢。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section white" id="ip">
+      <div class="section-header">
+        <div>
+          <p class="section-kicker">03 / IP Portfolio</p>
+          <h2>角色 IP 是泡泡玛特的语言</h2>
+        </div>
+        <p>泡泡玛特的热门艺术家 IP 包括 THE MONSTERS、MOLLY、SKULLPANDA、CRYBABY、DIMOO、HIRONO 等。不同角色承载不同审美与情绪，形成多层次的收藏和社交话题。</p>
+      </div>
+      <div class="ip-grid" aria-label="核心 IP 介绍">
+        <article class="ip-card">
+          <h3>THE MONSTERS</h3>
+          <p>以 LABUBU 等角色为代表，兼具童话感、怪趣气质与强烈辨识度，是近年全球热度很高的系列。</p>
+        </article>
+        <article class="ip-card">
+          <h3>MOLLY</h3>
+          <p>标志性的表情和造型让 MOLLY 成为泡泡玛特早期核心代表之一，也奠定了潮玩收藏的公众认知。</p>
+        </article>
+        <article class="ip-card">
+          <h3>SKULLPANDA</h3>
+          <p>偏时装、幻想和自我表达的视觉系统，适合做系列叙事与主题场景延展。</p>
+        </article>
+        <article class="ip-card">
+          <h3>CRYBABY</h3>
+          <p>把情绪可视化，用夸张又柔软的方式连接年轻消费者的共鸣。</p>
+        </article>
+        <article class="ip-card">
+          <h3>DIMOO</h3>
+          <p>梦境、少年感与温柔色彩构成 DIMOO 的识别点，适合季节系列和生活方式产品。</p>
+        </article>
+        <article class="ip-card">
+          <h3>HIRONO</h3>
+          <p>更偏艺术表达和情绪叙事，让潮玩从“可爱”扩展到更复杂的审美层次。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="experience">
+      <div class="section-header">
+        <div>
+          <p class="section-kicker">04 / Experience</p>
+          <h2>让购买过程本身也成为体验</h2>
+        </div>
+        <p>泡泡玛特的吸引力来自多种触点叠加：盲盒的不确定性、门店的沉浸陈列、线上抽盒的即时反馈，以及展会和城市快闪带来的现场感。</p>
+      </div>
+      <div class="experience">
+        <article class="experience-row">
+          <h3>盲盒机制</h3>
+          <p>随机性带来期待感，隐藏款与系列化设计让用户自然形成分享、交换和复购动机。</p>
+        </article>
+        <article class="experience-row">
+          <h3>零售空间</h3>
+          <p>门店不只是销售渠道，也是角色世界的展示面，让消费者在真实空间里感受 IP 氛围。</p>
+        </article>
+        <article class="experience-row">
+          <h3>线上触点</h3>
+          <p>App、官方商城和电商平台扩展购买半径，也让新品发售、抽盒和会员运营更高频。</p>
+        </article>
+        <article class="experience-row">
+          <h3>展会活动</h3>
+          <p>大型潮玩展、主题巡展和城市装置，把 IP 从产品延伸为可参与的文化事件。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="closing" aria-label="结尾">
+      <div class="closing-inner">
+        <h2>潮玩不是小摆件，而是一种身份、情绪和想象力。</h2>
+        <p>泡泡玛特的故事，是中国消费品牌从渠道创新走向全球 IP 叙事的一个代表样本。</p>
+        <div class="sources" aria-label="资料来源">
+          <span>资料参考：</span>
+          <a href="https://www.popmart.com.cn/home/about" target="_blank" rel="noreferrer">泡泡玛特官网</a>
+          <a href="https://prod-out-res.popmart.com/cms/ANNUAL_RESULTS_ANNOUNCEMENT_FOR_THE_YEAR_ENDED_31_DECEMBER_2025_AND_CHANGE_IN_USE_OF_PROCEEDS_d210fe53f0.pdf" target="_blank" rel="noreferrer">2025 年度业绩公告</a>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
